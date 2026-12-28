@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#25152f" />
+  <title>Crystal Garden — Bubble Shooter</title>
+  <script type="module" crossorigin src="./game/game.js"></script>
+  <link rel="stylesheet" crossorigin href="./game/index.css">
+  <link rel="stylesheet" href="./game/extra.css">
+  <script type="module" src="./game/extra.js"></script>
+  <link rel="stylesheet" href="./game/theme.css">
+</head>
+<body>
+  <div id="app">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">✧</span><div><b>CRYSTAL GARDEN</b><small>TWILIGHT GARDEN</small></div></div>
+      <div class="level-pill">LEVEL <strong id="level">01</strong></div>
+    </div>
+    <div class="hud">
+      <div class="stat"><small>SCORE</small><strong id="score">00000</strong></div>
+      <div class="stat"><small>BEST</small><strong id="best">00000</strong></div>
+      <button id="pause" class="icon-button" aria-label="Pause">Ⅱ</button>
+    </div>
+    <div id="game-root"></div>
+    <div class="bottom-hud">
+      <div class="next-wrap"><small>NEXT</small><div id="next-bubble"></div></div>
+      <div class="aim-hint" id="hint">DRAG TO AIM · RELEASE TO SHOOT</div>
+      <div class="shots"><small>SHOTS</small><strong id="shots">∞</strong></div>
+    </div>
+    <div id="overlay" class="overlay hidden">
+      <div class="panel">
+        <div class="panel-sparkle">✧</div>
+        <h1 id="overlay-title">Paused</h1>
+        <p id="overlay-copy">Take a breath in the garden.</p>
+        <button id="resume" class="primary">CONTINUE</button>
+        <button id="restart" class="secondary">RESTART LEVEL</button>
+      </div>
+    </div>
+    <div class="footer-note">A LITTLE MOMENT OF MAGIC</div>
+  </div>
+</body>
+</html>

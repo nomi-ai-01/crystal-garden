@@ -1,0 +1,26 @@
+#starbar{position:absolute;z-index:4;left:12px;right:70px;top:calc(46px + env(safe-area-inset-top));height:8px;border-radius:9px;background:#0007;border:1px solid #f7dc9a;pointer-events:none}
+#starbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(#fff6,#0000),linear-gradient(90deg,#ff5fa2,#ffd257);transition:width .4s}
+#starbar b{position:absolute;top:-9px;margin-left:-10px;font-size:18px;color:#7d7390;text-shadow:0 1px 2px #000}
+#starbar b.got{color:#ffe14d;text-shadow:0 0 10px #ffb300}
+#praise{position:absolute;left:0;right:0;top:52%;z-index:6;text-align:center;font:900 40px Cinzel,serif;color:#fff;text-shadow:0 3px 0 #b0306e,0 0 18px #ffd257;pointer-events:none;opacity:0}
+#praise.go{animation:praise 1.1s}
+@keyframes praise{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+#orbit{position:absolute;width:0;height:0;z-index:2;pointer-events:none}
+#orbit::before{content:"";position:absolute;left:-44px;top:-44px;width:84px;height:84px;border-radius:50%;border:2px solid #fff9;box-shadow:0 0 14px #c98bff,inset 0 0 14px #c98bff}
+#orbit i{position:absolute;left:-52px;top:-10px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 9%,var(--c) 34%,#0006 130%),var(--c)}
+#orbit b{position:absolute;left:-16px;top:40px;width:32px;text-align:center;font:700 15px Fredoka,sans-serif;color:#fff;background:#3a1466;border:1px solid #f7dc9a;border-radius:12px}
+#saga{position:absolute;inset:0;z-index:55;overflow-y:auto;background:radial-gradient(circle at 20% 15%,#ff8fc755,#0000 40%),radial-gradient(circle at 85% 60%,#5fd6ff44,#0000 45%),linear-gradient(#2a1458,#16402f)}
+#saga[hidden]{display:none}
+#saga .road{position:relative;max-width:420px;margin:auto}
+#saga path{fill:none;stroke:#ffe9a8;stroke-width:7;stroke-dasharray:2 16;stroke-linecap:round}
+html #app #saga .node{position:absolute;width:56px;height:56px;margin:-28px;padding:0;border-radius:50%;font-size:18px}
+html #app #saga .node small{position:absolute;left:-6px;right:-6px;bottom:-17px;color:#ffe14d;font-size:13px}
+html #app #saga .node.lock{filter:grayscale(.8) brightness(.75)}
+html #app #saga .node.boss{width:68px;height:68px;margin:-34px;font-size:30px}
+html #app #saga .node.now{animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.14)}}
+#saga .land{position:absolute;font:700 12px Fredoka,sans-serif;color:#fff;background:#0006;padding:3px 9px;border-radius:10px}
+html #app #saga .close{position:fixed;left:10px;top:10px;z-index:2;padding:7px 12px}
+#saga .card{position:fixed;inset:0;margin:auto;width:250px;height:max-content;z-index:3;display:flex;flex-direction:column;gap:12px;padding:20px;text-align:center;color:#fff;border-radius:22px;border:2px solid #f7dc9a;background:linear-gradient(#4a2286,#22104a);box-shadow:0 0 0 100vmax #0009}
+html #app #saga .card h2{color:#fff;margin:0}
+html #app #saga .card button{padding:10px}

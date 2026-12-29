@@ -1,5 +1,6 @@
 const g=window.cg,A='./game/',$=id=>document.getElementById(id);
 const K='cg-plus',S=Object.assign({music:.4,sfx:.8,vib:1,aim:1,hd:1,coins:100,wins:0,pops:0,stars:{},inv:{},day:''},JSON.parse(localStorage.getItem(K)||'{}')),save=()=>localStorage.setItem(K,JSON.stringify(S));
+window.cgS=S;window.cgSave=save;
 const snd={};for(const n of['pop','shoot','boom','click','win','lose'])snd[n]=new Audio(A+n+'.mp3');
 let last=0;const play=n=>{if(!S.sfx)return;const a=snd[n].cloneNode();a.volume=S.sfx;a.play().catch(()=>{})},buzz=ms=>S.vib&&navigator.vibrate?.(ms);
 const music=new Audio(A+'music.mp3');music.loop=true;music.preload='none';
@@ -34,7 +35,7 @@ if('gift' in d){S.coins+=100;S.day=new Date().toDateString()}
 if('reset' in d){if(!sure){sure=1;e.target.textContent='Tap again to erase everything';return}localStorage.clear();return location.reload()}
 save();show(cur)};
 page.oninput=e=>{const k=e.target.dataset.set;S[k]=e.target.type==='checkbox'?+e.target.checked:+e.target.value;save();sync();gfx()};
-function gfx(){const p=Math.min(devicePixelRatio,S.hd?2.5:1.25);if(g.renderer.getPixelRatio()!==p){g.renderer.setPixelRatio(p);g.back.setPixelRatio(p);dispatchEvent(new Event('resize'));g.dirty=true}}
+function gfx(){const p=Math.min(devicePixelRatio,S.hd?3:1.25);if(g.renderer.getPixelRatio()!==p){g.renderer.setPixelRatio(p);g.back.setPixelRatio(p);dispatchEvent(new Event('resize'));g.dirty=true}}
 const tr=g.shooter.trajectory;wrap(tr,'flow',(old,t)=>{old(t);if(!S.aim)tr.line.count=0});gfx();
 const home=$('home'),nav=()=>{if(home.querySelector('nav'))return;const n=document.createElement('nav');n.innerHTML=[['Shop','cart'],['Gift','gift'],['Trophies','trophy'],['Settings','gear'],['How to play','book'],['Map','gem']].map(([p,i])=>`<button data-page="${p}">${img(i)}${p}</button>`).join('');const h=home.querySelector('[data-h]');[...home.querySelectorAll('[data-h]')].forEach(b=>{b.classList.toggle('on',b.textContent.startsWith('✓'))});n.onclick=e=>{const b=e.target.closest('button');if(b){e.stopPropagation();const p=b.dataset.page;p==='Map'?home.classList.add('maponly'):show(p)}};home.classList.remove('maponly');home.querySelector('p')?.after(n);const back=document.createElement('button');back.id='mapback';back.textContent='← Back';back.onclick=e=>{e.stopPropagation();home.classList.remove('maponly')};const cr=document.createElement('button');cr.id='credit';cr.textContent='Credits';cr.onclick=e=>{e.stopPropagation();show('Credits')};home.prepend(back);home.append(cr)};
 new MutationObserver(nav).observe(home,{childList:true});nav();arena();sync();

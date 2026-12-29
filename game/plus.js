@@ -18,7 +18,8 @@ const setup=()=>{special.clear();combo=shots=0;const cells=[...g.grid.cells.valu
 if(g.level>=2)cells.splice(0,Math.min(3+(g.level>>3),8)).forEach(c=>special.set(c,{type:'ice',m:shell(c,'#bff1ff',.55)}));
 if(g.level>=4){cells.splice(0,4).forEach(c=>special.set(c,{type:'lock',m:shell(c,'#8b8f9c',.7)}));const k=cells[0];if(k){special.set(k,{type:'key'});model('key',.34).then(m=>{m.position.set(0,-.14,.3);k.mesh.add(m)})}}};
 const free=c=>{const s=special.get(c);s?.m&&c.mesh.remove(s.m);special.delete(c)};
-wrap(g.grid,'remove',(old,list)=>{const out=list.filter(c=>{const s=special.get(c);if(!s)return true;if(s.type==='key'){special.forEach((v,k)=>v.type==='lock'&&free(k));say('Unlocked!');special.delete(c);return true}
+let falling=false;wrap(g.grid,'dropUnsupported',(old,...a)=>{falling=true;try{return old(...a)}finally{falling=false}});
+wrap(g.grid,'remove',(old,list)=>{const out=list.filter(c=>{const s=special.get(c);if(!s)return true;if(falling){if(s.type==='key')special.forEach((v,k)=>v.type==='lock'&&free(k));special.delete(c);return true}if(s.type==='key'){special.forEach((v,k)=>v.type==='lock'&&free(k));say('Unlocked!');special.delete(c);return true}
 if(s.type==='ice'){free(c);return false}return false});old(out)});
 wrap(g,'newLevel',(old,...a)=>{old(...a);setup();world()});
 /* combo fireball + colour-changing orbs */
@@ -38,3 +39,12 @@ const tile=()=>{const n=$('home').querySelector('nav');if(n&&!n.querySelector('[
 new MutationObserver(tile).observe($('home'),{childList:true,subtree:true});tile();
 document.addEventListener('click',e=>{if(e.target.closest('[data-daily]')){e.stopPropagation();open()}},true);
 setup();world();
+
+/* coloured 3D boxes for rescued friends */
+['#ff8fa3','#7cc0ff','#ffe07a','#86e0a4','#c3a0f5'].forEach((color,i)=>window.cg3.load('./game/crate.glbz').then(r=>{const m=window.cg3.fit(r.scene,.55);m.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.map=null;o.material.color.set(color);o.material.roughness=.25}});m.position.set((i-2)*.74,-5.95,.6);m.rotation.y=.35;g.scene.add(m)}));
+/* tall board: rows above scroll down as the bottom is cleared */
+const ot=window.cgOt,G=g.grid,place=top=>{ot.boardTop=top;for(const c of G.cells.values()){c.setPosition(c.x,G.yFor(c.r));c.mesh.visible=c.y<6.6}};
+const target=()=>{let r=0;for(const c of G.cells.values())r=Math.max(r,c.r);return Math.max(5.2,.3+r*ot.spacing*.866)};
+const more=()=>{g.shots=Math.max(g.shots,60);g.hud()};
+wrap(g,'newLevel',(old,...a)=>{old(...a);place(target());more()});place(target());more();
+let prev=performance.now();const scroll=t=>{requestAnimationFrame(scroll);const d=Math.min((t-prev)/1000,.1);prev=t;if(g.shooter.projectile)return;const to=target(),now=ot.boardTop;if(Math.abs(to-now)>.005)place(now+(to-now)*Math.min(1,d*5));else for(const c of G.cells.values())c.mesh.visible=c.y<6.6};requestAnimationFrame(scroll);

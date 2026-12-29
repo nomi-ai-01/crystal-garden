@@ -1,6 +1,6 @@
 /* one small live 3D stage, moved between the menu, stage card and Friends page */
 const g=window.cg,$=id=>document.getElementById(id);
-const R=new g.renderer.constructor({alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,3));R.setSize(130,130);R.domElement.id='view3d';
+const R=new g.renderer.constructor({alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(130,130);R.domElement.id='view3d';
 const scene=new g.scene.constructor();g.scene.children.filter(o=>o.isLight).forEach(o=>scene.add(o.clone()));
 const cam=g.camera.clone();cam.fov=30;cam.aspect=1;cam.position.set(0,.8,3.3);cam.lookAt(0,.52,0);cam.updateProjectionMatrix();
 const keys=Object.keys(window.cg3.urls),url=n=>window.cg3.urls[keys.find(k=>k.toLowerCase().endsWith(n))];

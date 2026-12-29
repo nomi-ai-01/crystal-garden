@@ -4,9 +4,9 @@
 #page[hidden]{display:none}
 #page button{padding:12px 18px;min-width:220px;flex-shrink:0}
 #page img{width:36px;vertical-align:middle;margin-right:6px}
-#powers button::before,#smart::before{content:"";display:inline-block;width:26px;height:26px;margin-right:4px;vertical-align:middle;background:url(assets/bomb.png) center/contain}
-#powers button[data-p="6"]::before{background-image:url(assets/rainbow.png)}
-#smart::before{background-image:url(assets/target.png)}
+#powers button::before,#smart::before{content:"";display:inline-block;width:26px;height:26px;margin-right:4px;vertical-align:middle;background:url(bomb.png) center/contain}
+#powers button[data-p="6"]::before{background-image:url(rainbow.png)}
+#smart::before{background-image:url(target.png)}
 #hint,.footer-note{display:none!important}
 #mid{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:4}
 #smart{margin:0}

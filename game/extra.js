@@ -1,4 +1,4 @@
-const g=window.cg,A='./game/assets/',$=id=>document.getElementById(id);
+const g=window.cg,A='./game/',$=id=>document.getElementById(id);
 const K='cg-plus',S=Object.assign({music:.4,sfx:.8,vib:1,aim:1,hd:1,coins:100,wins:0,pops:0,stars:{},inv:{},day:''},JSON.parse(localStorage.getItem(K)||'{}')),save=()=>localStorage.setItem(K,JSON.stringify(S));
 const snd={};for(const n of['pop','shoot','boom','click','win','lose'])snd[n]=new Audio(A+n+'.mp3');
 let last=0;const play=n=>{if(!S.sfx)return;const a=snd[n].cloneNode();a.volume=S.sfx;a.play().catch(()=>{})},buzz=ms=>S.vib&&navigator.vibrate?.(ms);

@@ -1,8 +1,8 @@
 const g=window.cg,A='./game/assets/',$=id=>document.getElementById(id);
-const K='cg-plus',S=Object.assign({music:.4,sfx:.8,vib:1,coins:100,wins:0,pops:0,stars:{},inv:{},day:''},JSON.parse(localStorage.getItem(K)||'{}')),save=()=>localStorage.setItem(K,JSON.stringify(S));
+const K='cg-plus',S=Object.assign({music:.4,sfx:.8,vib:1,aim:1,hd:1,coins:100,wins:0,pops:0,stars:{},inv:{},day:''},JSON.parse(localStorage.getItem(K)||'{}')),save=()=>localStorage.setItem(K,JSON.stringify(S));
 const snd={};for(const n of['pop','shoot','boom','click','win','lose'])snd[n]=new Audio(A+n+'.mp3');
 let last=0;const play=n=>{if(!S.sfx)return;const a=snd[n].cloneNode();a.volume=S.sfx;a.play().catch(()=>{})},buzz=ms=>S.vib&&navigator.vibrate?.(ms);
-const music=new Audio(A+'music.mp3');music.loop=true;
+const music=new Audio(A+'music.mp3');music.loop=true;music.preload='none';
 const mus=$('music'),btn=mus.cloneNode();mus.replaceWith(btn);
 const sync=()=>{music.volume=S.music;btn.textContent=S.music?'♪ ON':'♪ OFF';S.music?music.play().catch(()=>{}):music.pause()};
 btn.onclick=()=>{S.music=S.music?0:.4;save();sync()};addEventListener('pointerdown',sync,{once:true});
@@ -22,18 +22,21 @@ const pages={
 Shop:()=>`<p>${img('coin')} ${S.coins} coins. Items are added when your next stage starts.</p>`+shop.map(([k,i,n,c])=>`<button data-buy="${k}" ${S.coins<c?'disabled':''}>${img(i)}${n} (${S.inv[k]||0}) · ${c}</button>`).join(''),
 Gift:()=>{const d=new Date().toDateString();return`${img('gift')}<button data-gift ${S.day===d?'disabled':''}>${S.day===d?'Come back tomorrow':'Claim 100 coins'}</button>`},
 Trophies:()=>{const st=Object.values(S.stars).reduce((a,b)=>a+b,0);return[['First win',S.wins,1],['10 stages',S.wins,10],['50 stages',S.wins,50],['500 balls popped',S.pops,500],['30 stars',st,30]].map(([n,v,m])=>`<p>${v>=m?img('trophy'):'🔒'} ${n} (${Math.min(v,m)}/${m})</p>`).join('')},
-Settings:()=>`<label>Music <input type="range" data-set="music" min="0" max="1" step=".1" value="${S.music}"></label><label>Sounds <input type="range" data-set="sfx" min="0" max="1" step=".1" value="${S.sfx}"></label><label>Vibration <input type="checkbox" data-set="vib" ${S.vib?'checked':''}></label><button data-reset>Reset all progress</button>`,
+Settings:()=>`<label>Music <input type="range" data-set="music" min="0" max="1" step=".1" value="${S.music}"></label><label>Sounds <input type="range" data-set="sfx" min="0" max="1" step=".1" value="${S.sfx}"></label><label>Aim guide <input type="checkbox" data-set="aim" ${S.aim?'checked':''}></label><label>HD graphics <input type="checkbox" data-set="hd" ${S.hd?'checked':''}></label><label>Vibration <input type="checkbox" data-set="vib" ${S.vib?'checked':''}></label><button data-full>Full screen</button><button data-help>How to play</button><button data-share>Share game</button><button data-reset>Reset all progress</button>`,
 'How to play':()=>'<p>Drag to aim, release to shoot. Match 3 of one colour. A green ring means your shot will match.</p><p>Tap the shooter to swap balls. A boss appears every 10th stage.</p>',
 Credits:()=>'<p>3D icons: Microsoft Fluent Emoji (MIT).</p><p>Sounds and music: CC0 packs from npm (game-sound-effects, Net Forge).</p><p>Arenas: Poly Haven (CC0) via aframe-enviropacks.</p>'};
 let cur,sure;const show=n=>{cur=n;page.hidden=false;page.innerHTML=`<h2>${n}</h2>${pages[n]()}<button data-back>Back</button>`};
 page.onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
 if('back' in d)return page.hidden=true;
+if('full' in d)return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();if('help' in d)return show('How to play');if('share' in d)return navigator.share?navigator.share({title:'Crystal Garden',url:location.href}).catch(()=>{}):navigator.clipboard?.writeText(location.href);
 if(d.buy){const c=shop.find(x=>x[0]==d.buy)[3];if(S.coins<c)return;S.coins-=c;S.inv[d.buy]=(S.inv[d.buy]||0)+(d.buy==='m'?5:1)}
 if('gift' in d){S.coins+=100;S.day=new Date().toDateString()}
 if('reset' in d){if(!sure){sure=1;e.target.textContent='Tap again to erase everything';return}localStorage.clear();return location.reload()}
 save();show(cur)};
-page.oninput=e=>{const k=e.target.dataset.set;S[k]=e.target.type==='checkbox'?+e.target.checked:+e.target.value;save();sync()};
-const home=$('home'),nav=()=>{if(home.querySelector('nav'))return;const n=document.createElement('nav');n.innerHTML=[['Shop','cart'],['Gift','gift'],['Trophies','trophy'],['Settings','gear'],['How to play','book'],['Credits','coin']].map(([p,i])=>`<button data-page="${p}">${img(i)}${p}</button>`).join('');const h=home.querySelector('[data-h]');[...home.querySelectorAll('[data-h]')].forEach(b=>{b.classList.toggle('on',b.textContent.startsWith('✓'))});n.onclick=e=>{const b=e.target.closest('button');if(b){e.stopPropagation();show(b.dataset.page)}};home.querySelector('p')?.after(n)};
+page.oninput=e=>{const k=e.target.dataset.set;S[k]=e.target.type==='checkbox'?+e.target.checked:+e.target.value;save();sync();gfx()};
+function gfx(){const p=Math.min(devicePixelRatio,S.hd?2.5:1.25);if(g.renderer.getPixelRatio()!==p){g.renderer.setPixelRatio(p);g.back.setPixelRatio(p);dispatchEvent(new Event('resize'));g.dirty=true}}
+const tr=g.shooter.trajectory;wrap(tr,'flow',(old,t)=>{old(t);if(!S.aim)tr.line.count=0});gfx();
+const home=$('home'),nav=()=>{if(home.querySelector('nav'))return;const n=document.createElement('nav');n.innerHTML=[['Shop','cart'],['Gift','gift'],['Trophies','trophy'],['Settings','gear'],['How to play','book'],['Map','gem']].map(([p,i])=>`<button data-page="${p}">${img(i)}${p}</button>`).join('');const h=home.querySelector('[data-h]');[...home.querySelectorAll('[data-h]')].forEach(b=>{b.classList.toggle('on',b.textContent.startsWith('✓'))});n.onclick=e=>{const b=e.target.closest('button');if(b){e.stopPropagation();const p=b.dataset.page;p==='Map'?home.classList.add('maponly'):show(p)}};home.classList.remove('maponly');home.querySelector('p')?.after(n);const back=document.createElement('button');back.id='mapback';back.textContent='← Back';back.onclick=e=>{e.stopPropagation();home.classList.remove('maponly')};const cr=document.createElement('button');cr.id='credit';cr.textContent='Credits';cr.onclick=e=>{e.stopPropagation();show('Credits')};home.prepend(back);home.append(cr)};
 new MutationObserver(nav).observe(home,{childList:true});nav();arena();sync();
 
 // shot effects: one light 2D layer over the 3D scene
@@ -47,3 +50,7 @@ P.length?requestAnimationFrame(draw):(on=0,x.clearRect(0,0,c.width,c.height))}
 wrap(g.shooter,'shoot',(old,...a)=>{const color=col[g.shooter.currentColor],r=old(...a);if(r)fx(g.shooter.origin.x,g.shooter.origin.y,color,14,160,36);return r});
 wrap(g,'onImpact',(old,b)=>{const k=b.colorIndex;fx(b.x,b.y,col[k],k===5?60:16,k===5?340:180,k===5?150:48);old(b)});
 wrap(g,'burst',(old,b,...a)=>{fx(b.x,b.y,col[b.colorIndex],6,200,a[0]?0:30);old(b,...a)});}
+
+navigator.serviceWorker?.register('./sw.js').catch(()=>{});
+
+{const o=window.cg.newLevel.bind(window.cg),g=window.cg,add=()=>{g.shots+=15;g.hud()};g.newLevel=(...a)=>{o(...a);add()};add()}

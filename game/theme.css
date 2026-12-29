@@ -38,3 +38,12 @@ html #app #home [data-h=barbarian].on{background:url(assets/axe.png) center 8px/
 html #app #home [data-h=rogue].on{background:url(assets/dagger.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffe7a3,#e2ad45)!important}
 html #app #home [data-l]:disabled{color:transparent!important}
 html #app #home h1{margin-top:34px}
+/* menu first, models load behind it */
+html #app #loading{inset:auto 0 8px 0;margin:auto;width:max-content;height:auto;background:#fffd!important;padding:6px 14px;border-radius:20px;font-size:13px;pointer-events:none}
+/* separate stage map page */
+html #app #home section,html #app #home #mapback{display:none}
+html #app #home.maponly>*:not(h1):not(section):not(.map):not(#mapback),html #app #home.maponly .map:has([data-h]){display:none}
+html #app #home.maponly section,html #app #home.maponly #mapback{display:block;flex-shrink:0}
+html #app #home.maponly .map{display:flex}
+html #app #home #credit{align-self:flex-end;margin:10px 4px 0 auto;padding:4px 10px;font-size:11px;flex-shrink:0}
+html #app #home.maponly [data-l]{width:58px;height:58px;min-width:58px;padding:0;flex:none}html #app #home.maponly .map{justify-content:center;gap:14px}

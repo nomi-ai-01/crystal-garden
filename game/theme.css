@@ -1,41 +1,41 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@500;700&display=swap");
-:root{--ink:#fff4dc;--gold:#c99a3d;--edge:#a8792a}
+:root{--ink:#3b2468;--gold:#b9a8f0;--edge:#7d66c9}
 html #app,html #app button{font-family:Fredoka,system-ui,sans-serif}
-html #app h1,html #app h2,html #app .brand b{font-family:Cinzel,Georgia,serif;color:var(--ink);text-shadow:0 2px 0 #8a6420,0 3px 0 #4d3510,0 5px 10px #0008}
+html #app h1,html #app h2,html #app .brand b{font-family:Cinzel,Georgia,serif;color:var(--ink);text-shadow:0 2px 0 #c9b6ff,0 3px 0 #9c86e0,0 5px 10px #0008}
 /* pearl surfaces with a gold 3D edge */
-html #home,html #page,html #loading{background:radial-gradient(circle at 50% 0,#1f7363,#0e3b33 45%,#041513)!important;color:var(--ink)}
-html #app .brand,html #app .level-pill,html #app .stat,html #app .next-wrap,html #app .shots,html #app #boss,html #app .panel,html #home section,html #page p,html #page label{background:linear-gradient(165deg,#1d6b5c,#12493f 55%,#082a25)!important;border:1px solid #ffffff40!important;border-radius:18px;color:var(--ink)!important;box-shadow:0 0 0 1.5px var(--gold),0 5px 0 var(--edge),0 12px 20px #0009,inset 0 1px 0 #fff6!important;text-shadow:none}
+html #home,html #page,html #loading{background:radial-gradient(circle at 50% 0,#ffffff,#e9e0ff 45%,#b7a6ee)!important;color:var(--ink)}
+html #app .brand,html #app .level-pill,html #app .stat,html #app .next-wrap,html #app .shots,html #app #boss,html #app .panel,html #home section,html #page p,html #page label{background:linear-gradient(165deg,#ffffff,#f3eeff 55%,#dcd2fa)!important;border:1px solid #ffffff40!important;border-radius:18px;color:var(--ink)!important;box-shadow:0 0 0 1.5px var(--gold),0 5px 0 var(--edge),0 12px 20px #3b246855,inset 0 1px 0 #fff6!important;text-shadow:none}
 html #app .brand{padding:5px 10px}
 html #app .brand *,html #app .stat *,html #app .shots *,html #app .next-wrap small,html #app .level-pill *,html #app .panel p,html #home p,html #home small,html #home b,html #boss b{color:var(--ink)!important;text-shadow:none}
 /* buttons: sapphire jewel, gold primary */
-html #app button{color:#fff;border:2px solid #f7dc9a!important;border-radius:18px;background:linear-gradient(180deg,#ffffff8c,#ffffff26 47%,#0000 48%),linear-gradient(160deg,#e8739f,#a52f66 60%,#651440)!important;box-shadow:0 5px 0 var(--edge),0 10px 16px #000a,inset 0 1px 0 #fff;text-shadow:0 1px 2px #0009;transition:transform .1s}
-html #app button.primary,html #home [data-l]:not(:disabled),html #home [data-h].on{background:linear-gradient(180deg,#fff,#ffffff40 47%,#0000 48%),linear-gradient(160deg,#ffe7a3,#e2ad45 60%,#b77d1f)!important;color:#3a2504;text-shadow:0 1px 0 #fff8}
+html #app button{color:#fff;border:2px solid #e6dcff!important;border-radius:18px;background:linear-gradient(180deg,#ffffff8c,#ffffff26 47%,#0000 48%),linear-gradient(160deg,#8f9dff,#6a55d6 60%,#47309e)!important;box-shadow:0 5px 0 var(--edge),0 10px 16px #3b246866,inset 0 1px 0 #fff;text-shadow:0 1px 2px #3b246855;transition:transform .1s}
+html #app button.primary,html #home [data-l]:not(:disabled),html #home [data-h].on{background:linear-gradient(180deg,#fff,#ffffff40 47%,#0000 48%),linear-gradient(160deg,#ffc6e6,#d778d8 60%,#8e4fd0)!important;color:#ffffff;text-shadow:0 1px 0 #fff8}
 html #app button:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 var(--edge)}
-html #home [data-l]:disabled{filter:none;background:url(lock.png) center/60% no-repeat,linear-gradient(#1d6b5c,#24433d)!important;color:transparent;text-shadow:none}
+html #home [data-l]:disabled{filter:none;background:url(lock.png) center/60% no-repeat,linear-gradient(#ffffff,#cfc8e6)!important;color:transparent;text-shadow:none}
 /* menu layout */
-html #home nav button{background:linear-gradient(170deg,#1d6b5c,#0b322c)!important;color:var(--ink);text-shadow:none;padding:10px 4px}
-html #home nav img{width:52px;filter:drop-shadow(0 6px 4px #000a);animation:bob 3s ease-in-out infinite}
+html #home nav button{background:linear-gradient(170deg,#ffffff,#ede6ff)!important;color:var(--ink);text-shadow:none;padding:10px 4px}
+html #home nav img{width:52px;filter:drop-shadow(0 6px 4px #3b246866);animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){html #home nav img{animation:none}}
 html #home .map:has([data-h]){display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;flex-shrink:0;margin:14px 0}
-html #home [data-h]{width:auto;height:84px;border-radius:18px;padding:52px 0 4px;font-size:10px;background:url(crystal.png) center 8px/44px no-repeat,linear-gradient(170deg,#1d6b5c,#0b322c)!important;color:var(--ink);text-shadow:none}
-html #home [data-h=knight]{background-image:url(shield.png),linear-gradient(170deg,#1d6b5c,#0b322c)!important}
-html #home [data-h=barbarian]{background-image:url(axe.png),linear-gradient(170deg,#1d6b5c,#0b322c)!important}
-html #home [data-h=rogue]{background-image:url(dagger.png),linear-gradient(170deg,#1d6b5c,#0b322c)!important}
-html #home [data-h][data-h]:focus-visible,html #app button:focus-visible{outline:3px solid #e8739f;outline-offset:3px}
+html #home [data-h]{width:auto;height:84px;border-radius:18px;padding:52px 0 4px;font-size:10px;background:url(crystal.png) center 8px/44px no-repeat,linear-gradient(170deg,#ffffff,#ede6ff)!important;color:var(--ink);text-shadow:none}
+html #home [data-h=knight]{background-image:url(shield.png),linear-gradient(170deg,#ffffff,#ede6ff)!important}
+html #home [data-h=barbarian]{background-image:url(axe.png),linear-gradient(170deg,#ffffff,#ede6ff)!important}
+html #home [data-h=rogue]{background-image:url(dagger.png),linear-gradient(170deg,#ffffff,#ede6ff)!important}
+html #home [data-h][data-h]:focus-visible,html #app button:focus-visible{outline:3px solid #8f9dff;outline-offset:3px}
 html #home section{width:100%;max-width:340px;padding:14px;margin:8px 0;flex-shrink:0}
 html #home section::before,html #page h2::before,html .panel-sparkle{content:"";display:block;width:46px;height:46px;margin:0 auto;background:url(gem.png) center/contain no-repeat;color:transparent}
 html #page h2::before,html .panel-sparkle{background-image:url(crown.png);width:72px;height:72px}
 html #page p,html #page label{width:100%;max-width:320px;padding:12px;margin:0}
 html #page input{accent-color:var(--gold)}
-html #app #overlay{background:#020f0dcc!important}
-html #app #pause{font-size:0;width:46px;height:46px;background:url(pause.png) center/80% no-repeat,linear-gradient(#1d6b5c,#0b322c)!important}
+html #app #overlay{background:#2a1c55b8!important}
+html #app #pause{font-size:0;width:46px;height:46px;background:url(pause.png) center/80% no-repeat,linear-gradient(#ffffff,#ede6ff)!important}
 html #app #resume::before,html #home>button.primary::before{content:"";display:inline-block;width:24px;height:24px;vertical-align:middle;margin-right:8px;background:url(play.png) center/contain}
 html #app #home [data-h]{color:var(--ink)!important}
-html #app #home [data-h=mage].on{background:url(crystal.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffe7a3,#e2ad45)!important}
-html #app #home [data-h=knight].on{background:url(shield.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffe7a3,#e2ad45)!important}
-html #app #home [data-h=barbarian].on{background:url(axe.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffe7a3,#e2ad45)!important}
-html #app #home [data-h=rogue].on{background:url(dagger.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffe7a3,#e2ad45)!important}
+html #app #home [data-h=mage].on{background:url(crystal.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffc6e6,#d778d8)!important}
+html #app #home [data-h=knight].on{background:url(shield.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffc6e6,#d778d8)!important}
+html #app #home [data-h=barbarian].on{background:url(axe.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffc6e6,#d778d8)!important}
+html #app #home [data-h=rogue].on{background:url(dagger.png) center 8px/44px no-repeat,linear-gradient(160deg,#ffc6e6,#d778d8)!important}
 html #app #home [data-l]:disabled{color:transparent!important}
 html #app #home h1{margin-top:34px}
 /* menu first, models load behind it */
@@ -88,3 +88,15 @@ html #app .level-pill{width:52px;padding:2px 4px;text-align:center}
 html #app .topbar{gap:4px}
 html #app #boss{max-width:68px;padding:2px 5px}
 html #app #boss>*:not(b){width:22px}
+#view3d{display:block;flex-shrink:0;margin:0 auto;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#fff 25%,#d9ccff 55%,#0000 72%);touch-action:manipulation}
+html #app #saga .card::before,html #app #nolife .box:has([data-c])::before{display:none}
+html #app #home h1{margin-top:4px}
+html #app #home nav img{animation:spin3d 4s ease-in-out infinite}
+@keyframes spin3d{0%,100%{transform:perspective(200px) rotateY(-28deg)}50%{transform:perspective(200px) rotateY(28deg) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){html #app #home nav img{animation:none}}
+html #app #home>button.primary,html #app #home [data-h].on{color:#fff!important}
+html #app #home nav{grid-template-columns:repeat(4,1fr);max-width:330px}
+#nolife .box:has([data-c]){display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:96%;overflow-y:auto}
+#nolife .box:has([data-c])>:not(p){grid-column:1/-1;justify-self:center}
+#nolife .box:has([data-c]) p{margin:0;padding:6px;border-radius:10px;background:#ffffff1c}
+html #app #saga .card h2,html #app #nolife h2{color:#fff;text-shadow:0 2px 0 #1d0f3d;margin:0}

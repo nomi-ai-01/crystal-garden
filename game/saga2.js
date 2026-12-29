@@ -7,22 +7,22 @@ const save=()=>localStorage.setItem('cg-life',JSON.stringify(D));
 const WAIT=12e5;
 const regen=()=>{if(D.n>=5){D.t=Date.now();return}const k=Math.floor((Date.now()-D.t)/WAIT);if(k>0){D.n=Math.min(5,D.n+k);D.t+=k*WAIT;save()}};
 const style=add('style',document.head);style.textContent=`
-#lives{position:absolute;left:10px;top:calc(8px + env(safe-area-inset-top));z-index:54;display:flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#0008;border:1px solid #f7dc9a;color:#fff;font:700 13px Fredoka,sans-serif}
+#lives{position:absolute;left:10px;top:calc(8px + env(safe-area-inset-top));z-index:54;display:flex;align-items:center;gap:4px;padding:3px 10px;border-radius:14px;background:#0008;border:1px solid #e6dcff;color:#fff;font:700 13px Fredoka,sans-serif}
 #lives[hidden],#spells[hidden]{display:none}
 #lives img{width:20px}
 #spells{position:absolute;left:6px;bottom:96px;z-index:5;display:flex;flex-direction:column;gap:9px}
 html #app #spells button{width:44px;height:44px;padding:0;border-radius:50%;position:relative;font-size:10px}
 #spells img{width:28px}
-#spells b{position:absolute;right:-5px;bottom:-5px;background:#3a1466;border:1px solid #f7dc9a;border-radius:9px;padding:0 5px}
+#spells b{position:absolute;right:-5px;bottom:-5px;background:#3a1466;border:1px solid #e6dcff;border-radius:9px;padding:0 5px}
 .pet{position:absolute;z-index:2;width:22px;margin:-11px;pointer-events:none;transition:transform .8s,opacity .8s}
 .pet.free{transform:translateY(-140px) scale(2);opacity:0}
-#goal{position:absolute;right:8px;top:calc(62px + env(safe-area-inset-top));z-index:4;color:#fff;font:700 12px Fredoka,sans-serif;background:#3a1466;border:1px solid #f7dc9a;border-radius:12px;padding:3px 9px}
+#goal{position:absolute;right:8px;top:calc(62px + env(safe-area-inset-top));z-index:4;color:#fff;font:700 12px Fredoka,sans-serif;background:#3a1466;border:1px solid #e6dcff;border-radius:12px;padding:3px 9px}
 #goal:empty{display:none}
 #cat{position:absolute;right:8px;bottom:90px;width:54px;z-index:2;pointer-events:none;animation:bob 2.4s ease-in-out infinite}
 #orbit::after{content:"";position:absolute;left:-62px;top:22px;width:120px;height:34px;border-radius:50%;background:radial-gradient(#d67bffaa,#7a2bd655 55%,#0000 72%);z-index:-1}
 #saga .card::before,#nolife .box::before{content:"";width:96px;height:96px;margin:-8px auto 0;background:url(./game/witch.png) center/contain no-repeat}
 #nolife{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:#000b}
-#nolife .box{display:flex;flex-direction:column;gap:12px;width:250px;padding:20px;text-align:center;color:#fff;border-radius:22px;border:2px solid #f7dc9a;background:linear-gradient(#4a2286,#22104a)}
+#nolife .box{display:flex;flex-direction:column;gap:12px;width:250px;padding:20px;text-align:center;color:#fff;border-radius:22px;border:2px solid #e6dcff;background:linear-gradient(#4a2286,#22104a)}
 html #app #nolife button{padding:10px}`;
 /* lives */
 const lives=add('div',app,'','lives');
@@ -33,11 +33,16 @@ o.onclick=e=>{if(e.target.closest('[data-fill]')){if(window.cgS.coins<100){e.tar
 document.addEventListener('click',e=>{regen();if(D.n<1&&e.target.closest('#home [data-l],#saga .go,#restart')){e.stopPropagation();noLife()}},true);
 /* rescue stages: every third stage */
 const goal=add('div',root,'','goal');let pets=[],rescue=false;
-const setup=()=>{pets.forEach(p=>p.el.remove());pets=[];rescue=g.level%3===0&&g.level%10!==0;
-if(rescue){const c=[...g.grid.cells.values()].filter(x=>x.r>1).sort(()=>Math.random()-.5).slice(0,5);c.forEach((cell,i)=>{const e=document.createElement('img');e.className='pet';e.src=`./game/${['frog','owl','bunny'][i%3]}.png`;root.append(e);pets.push({cell,el:e,free:false})})}track()};
-const track=()=>{const live=new Set(g.grid.cells.values());for(const p of pets){if(p.free)continue;if(!live.has(p.cell)){p.free=true;p.el.classList.add('free');setTimeout(()=>p.el.style.display='none',900);continue}
-const v=g.camera.position.clone().set(p.cell.x,p.cell.y,.3).project(g.camera);p.el.style.left=(v.x+1)/2*root.clientWidth+'px';p.el.style.top=(1-v.y)/2*root.clientHeight+'px'}
-goal.textContent=rescue?`Rescue ${pets.filter(p=>p.free).length}/${pets.length}`:''};
+const KINDS=['cat','frog','fox','blob_bird','deer','husky'],models={};
+const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.5),f={frog:.5,blob_bird:.55,fox:.75}[k]||1;m.children[0]?.scale.multiplyScalar(f);return m});
+const P=JSON.parse(localStorage.getItem('cg-pets')||'{}');
+const fly=m=>{const s=m.position.clone(),t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);m.position.set(s.x+(3-s.x)*k*k,s.y+(5.4-s.y)*k*k+Math.sin(k*3.14),1);m.rotation.y=k*12;m.scale.setScalar(1+Math.sin(k*3.14)*1.8);k<1?requestAnimationFrame(step):g.scene.remove(m)};requestAnimationFrame(step)};
+const setup=()=>{pets=[];rescue=g.level%3===0&&g.level%10!==0;
+const c=[...g.grid.cells.values()].filter(x=>x.r>1).sort(()=>Math.random()-.5).slice(0,rescue?5:3),off=(g.level*5)%KINDS.length;
+c.forEach((cell,i)=>{const kind=KINDS[(off+i)%KINDS.length],p={cell,kind,free:false,m:null};pets.push(p);model(kind).then(src=>{if(!pets.includes(p)||p.free)return;p.m=src.clone();p.m.position.set(0,-.2,.25);cell.mesh.add(p.m)}).catch(()=>{})});track()};
+const track=()=>{const live=new Set(g.grid.cells.values());for(const p of pets){if(p.free||live.has(p.cell))continue;p.free=true;P[p.kind]=(P[p.kind]||0)+1;localStorage.setItem('cg-pets',JSON.stringify(P));
+g.juice.text('Saved!','big');model(p.kind).then(src=>{const m=src.clone();m.position.set(p.cell.x,p.cell.y,1);g.scene.add(m);fly(m)})}
+const t=pets.length?`${rescue?'Rescue':'Friends'} ${pets.filter(p=>p.free).length}/${pets.length}`:'';if(goal.textContent!==t)goal.textContent=t};
 setInterval(track,120);
 const saved=()=>rescue&&pets.length&&pets.every(p=>p.free);
 const win=()=>{const stars=g.shots>12?3:g.shots>5?2:1,word=rescue?'Friends rescued ':'Level cleared ';g.grid.remove([...g.grid.cells.values()]);g.juice.confetti();g.hero?.cheer?.();g.level++;g.end(word+'★'.repeat(stars),'NEXT LEVEL')};
@@ -56,5 +61,11 @@ if(k==='glass'){g.shots+=5;g.hud()}else{if(!hit.length)return;hit.forEach(c=>g.b
 D[k]--;save();draw();g.juice.flash('#c98bff');track();
 if(!g.grid.cells.size||saved())win();else{h.keepValid(g.grid);g.next()}};
 setInterval(()=>spells.hidden=!$('home').hidden,300);
-add('img',root,'','cat').src='./game/cat.png';
+model('cat').then(src=>{const m=src.clone();m.scale.setScalar(2.4);m.position.set(2.55,-4.9,.4);m.rotation.y=-.6;g.scene.add(m);setInterval(()=>m.rotation.y=-.6+Math.sin(performance.now()/900)*.3,60)});
+/* collection page */
+const friends=()=>{const claimed=P.claimed||0,total=KINDS.reduce((a,k)=>a+(P[k]||0),0),o=add('div',app,`<div class="box"><h2>Friends</h2>${KINDS.map(k=>`<p>${k.replace('blob_','')}: ${P[k]||0}</p>`).join('')}<button data-c ${total>claimed?'':'disabled'}>Claim ${(total-claimed)*10} coins</button><button data-x>Back</button></div>`,'nolife');
+o.onclick=e=>{if(e.target.closest('[data-c]')){window.cgS.coins+=(total-claimed)*10;window.cgSave();P.claimed=total;localStorage.setItem('cg-pets',JSON.stringify(P));o.remove();friends()}else if(e.target.closest('[data-x]'))o.remove()}};
+const tile=()=>{const n=$('home').querySelector('nav');if(n&&!n.querySelector('[data-friends]'))add('button',n,`<img src="./game/bunny.png" alt="">Friends`).dataset.friends=1};
+new MutationObserver(tile).observe($('home'),{childList:true,subtree:true});tile();
+document.addEventListener('click',e=>{if(e.target.closest('[data-friends]')){e.stopPropagation();friends()}},true);
 draw();setup();showLives();

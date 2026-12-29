@@ -24,3 +24,9 @@ html #app #saga .close{position:fixed;left:10px;top:10px;z-index:2;padding:7px 1
 #saga .card{position:fixed;inset:0;margin:auto;width:250px;height:max-content;z-index:3;display:flex;flex-direction:column;gap:12px;padding:20px;text-align:center;color:#fff;border-radius:22px;border:2px solid #e6dcff;background:linear-gradient(#4a2286,#22104a);box-shadow:0 0 0 100vmax #3b246855}
 html #app #saga .card h2{color:#fff;margin:0}
 html #app #saga .card button{padding:10px}
+
+html #app #saga{background:radial-gradient(ellipse at 20% 15%,#ffd6f5 0 6%,transparent 22%),radial-gradient(ellipse at 85% 45%,#8ff0d0 0 8%,transparent 26%),linear-gradient(#3b1d78,#7a4fc4 45%,#2f8f78)!important}
+html #app #saga .road path{stroke:#ffe9b0!important;stroke-width:26px!important;stroke-linecap:round;fill:none;stroke-dasharray:none!important;filter:drop-shadow(0 9px 0 #9a6a3a) drop-shadow(0 14px 8px #0007)}
+html #app #saga .node{width:60px;height:60px;border-radius:50%!important;border:3px solid #fff!important;background:radial-gradient(circle at 32% 25%,#fff 0 7%,#ff9be0 22%,#b63fd0 60%,#5b168c)!important;box-shadow:0 7px 0 #47106e,0 14px 14px #0008,inset 0 -6px 10px #0005!important;color:#fff}
+html #app #saga .node.boss{background:radial-gradient(circle at 32% 25%,#fff 0 7%,#ffd766 25%,#e8722a 65%,#8a2a10)!important}
+html #app #saga .node.lock{background:radial-gradient(circle at 32% 25%,#fff 0 7%,#c9c2e0 30%,#6d6590)!important}

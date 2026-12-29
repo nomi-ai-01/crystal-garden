@@ -34,10 +34,13 @@ document.addEventListener('click',e=>{regen();if(D.n<1&&e.target.closest('#home 
 /* rescue stages: every third stage */
 const goal=add('div',root,'','goal');let pets=[],rescue=false;
 const KINDS=['cat','frog','fox','blob_bird','deer','husky'],models={};
-const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.5),f={frog:.5,blob_bird:.55,fox:.75}[k]||1;m.children[0]?.scale.multiplyScalar(f);return m});
+const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.5),f={frog:.5,blob_bird:.55,fox:.75}[k]||1;m.children[0]?.scale.multiplyScalar(f);m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.roughness=.16;o.material.metalness=.2;if(o.material.emissive&&o.material.map){o.material.emissive.set('#fff');o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.22}}});return m});
 const P=JSON.parse(localStorage.getItem('cg-pets')||'{}');
-const fly=m=>{const s=m.position.clone(),t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);m.position.set(s.x+(3-s.x)*k*k,s.y+(5.4-s.y)*k*k+Math.sin(k*3.14),1);m.rotation.y=k*12;m.scale.setScalar(1+Math.sin(k*3.14)*1.8);k<1?requestAnimationFrame(step):g.scene.remove(m)};requestAnimationFrame(step)};
-const setup=()=>{pets=[];rescue=g.level%3===0&&g.level%10!==0;
+window.cgSaved=[];const clearSaved=()=>{window.cgSaved.forEach(m=>g.scene.remove(m));window.cgSaved=[]};
+const fly=m=>{const i=window.cgSaved.push(m)-1,s=m.position.clone(),tx=-1.55+(i%5)*.78,ty=-5.65,t0=performance.now();
+const step=t=>{if(!window.cgSaved.includes(m))return;const k=Math.max(0,Math.min(1,(t-t0)/900));m.position.set(s.x+(tx-s.x)*k,s.y+(ty-s.y)*k*k+Math.sin(k*3.14)*1.2,1);m.rotation.y=k*12.566;m.scale.setScalar(1.25+Math.sin(k*3.14)*.8);
+if(k<1)requestAnimationFrame(step);else{m.position.y=ty+Math.abs(Math.sin(t/350+i))*.07;m.rotation.y=Math.sin(t/800+i)*.4;requestAnimationFrame(step)}};requestAnimationFrame(step)};
+const setup=()=>{clearSaved();pets=[];rescue=g.level%3===0&&g.level%10!==0;
 const c=[...g.grid.cells.values()].filter(x=>x.r>1).sort(()=>Math.random()-.5).slice(0,rescue?5:3),off=(g.level*5)%KINDS.length;
 c.forEach((cell,i)=>{const kind=KINDS[(off+i)%KINDS.length],p={cell,kind,free:false,m:null};pets.push(p);model(kind).then(src=>{if(!pets.includes(p)||p.free)return;p.m=src.clone();p.m.position.set(0,-.2,.25);cell.mesh.add(p.m)}).catch(()=>{})});track()};
 const track=()=>{const live=new Set(g.grid.cells.values());for(const p of pets){if(p.free||live.has(p.cell))continue;p.free=true;P[p.kind]=(P[p.kind]||0)+1;localStorage.setItem('cg-pets',JSON.stringify(P));

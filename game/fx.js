@@ -17,6 +17,7 @@ const feet=[[-1.3,-4.82],[1.35,-4.82],[2.55,-4.92]];let last=performance.now();
 const frame=t=>{requestAnimationFrame(frame);const d=Math.min((t-last)/1000,.05);last=t;
 const r3=Math.min(devicePixelRatio,1.5),W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*r3)||c.height!==Math.round(H*r3)){c.width=Math.round(W*r3);c.height=Math.round(H*r3)}x.setTransform(r3,0,0,r3,0,0);x.clearRect(0,0,W,H);
 if(!$('home').hidden)return;x.globalCompositeOperation='source-over';x.globalAlpha=.3;x.fillStyle='#000';for(const f of feet){const[u,v]=at(...f);x.beginPath();x.ellipse(u,v,W*.07,W*.018,0,0,7);x.fill()}
+for(const m of window.cgSaved||[]){const[u,v]=at(m.position.x,m.position.y+.12),r=W*.062;x.globalAlpha=1;x.strokeStyle='#ffd87a';x.lineWidth=3;x.beginPath();x.arc(u,v,r,0,7);x.stroke();x.fillStyle='#ffffff26';x.fill()}
 x.globalCompositeOperation='lighter';
 for(let i=rings.length;i--;){const o=rings[i];o.l-=d*3;if(o.l<=0){rings.splice(i,1);continue}const[u,v]=at(o.x,o.y);x.globalAlpha=o.l;x.strokeStyle=o.c;x.lineWidth=5*o.l;x.beginPath();x.arc(u,v,W*(.03+.07*(1-o.l)),0,7);x.stroke()}
 const m=g.shooter.projectile?.bubble.mesh;if(m){const[u,v]=at(m.position.x,m.position.y);P.push({u,v,du:(Math.random()-.5)*50,dv:(Math.random()-.5)*50,l:.8,color:'#fff3b0',star:1})}

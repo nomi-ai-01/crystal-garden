@@ -107,3 +107,39 @@ html #app #mid{position:absolute;right:0;bottom:92px;flex:none;align-items:flex-
 html #app #mid #powers{flex-direction:column;gap:9px}
 html #app #hint{display:none}
 html #app #mid{flex-direction:column!important}
+
+/* royal purple + gold */
+html #app .next-wrap,html #app .shots{display:none!important}
+html #app .stat,html #app .level-pill,html #app #goal{background:linear-gradient(180deg,#6b3fb8,#35156b 55%,#22094a)!important;border:2px solid #ffd87a!important;box-shadow:0 4px 0 #8a5a14,0 8px 14px #0007,inset 0 2px 0 #fff5!important}
+html #app .stat *,html #app .level-pill *,html #app #goal{color:#fff3c4!important}
+html #app #goal::before{content:"";display:inline-block;width:17px;height:17px;margin-right:4px;vertical-align:-3px;background:url(i_paw.png) center/contain}
+html #app #pause,html #app #music,html #app #spells button,html #app #powers button,html #app #smart{border:3px solid #ffd87a!important;background:radial-gradient(circle at 35% 22%,#fff 0 5%,#e2a8ff 16%,#8b3fd6 52%,#3b0f7a)!important;box-shadow:0 5px 0 #8a5a14,0 9px 14px #0008,inset 0 -5px 8px #0006!important;color:#fff}
+html #app #spells,html #app #mid{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));flex-direction:row!important;gap:7px;z-index:6}
+html #app #spells{left:6px}
+html #app #mid{right:6px;align-items:center}
+html #app #mid #powers{flex-direction:row;gap:7px}
+html #app #spells button,html #app #powers button,html #app #smart{width:50px;height:50px;min-width:0;padding:0;margin:0;border-radius:50%!important;position:relative;font-size:11px}
+html #app #powers button::before,html #app #smart::before{width:28px;height:28px;margin:0}
+html #app #smart{font-size:0}
+html #app #spells img{width:30px;filter:drop-shadow(0 3px 2px #0007)}
+html #app #powers button{text-shadow:0 1px 3px #000}
+html #app #starbar b{color:transparent!important;text-shadow:none!important;background:url(i_star.png) center/contain no-repeat;width:24px;height:24px;filter:grayscale(1) brightness(.6)}
+html #app #starbar b.got{filter:drop-shadow(0 0 6px #ffd87a)}
+html #app #music::before{content:"";display:inline-block;width:18px;height:18px;vertical-align:-4px;background:url(i_note.png) center/contain}
+html #home,html #page{background:radial-gradient(circle at 50% 8%,#8d5bd6,#3d1a7a 45%,#170636)!important}
+html #app #home h1{color:#ffe08a;text-shadow:0 2px 0 #c8912a,0 5px 0 #7a4c0c,0 10px 18px #000a}
+html #app #home>p,html #app #home h1+p{color:#f3e6ff!important}
+html #app #home nav button{background:linear-gradient(170deg,#7a4ac8,#3a1872 60%,#290d57)!important;border:2px solid #ffd87a!important;color:#fff3c4;box-shadow:0 5px 0 #8a5a14,0 10px 16px #0008,inset 0 2px 0 #fff5!important}
+html #app #pause{color:transparent!important;background:url(pause.png) center/62% no-repeat,linear-gradient(#8b3fd6,#3b0f7a)!important}
+html #app #home [data-h]:not(.on),html #app #home [data-l]:not(.on):not(.primary){background:linear-gradient(170deg,#7a4ac8,#3a1872 60%,#290d57)!important;border-color:#ffd87a!important;color:#fff3c4!important;text-shadow:none}
+html #app #home button.primary,html #app #home [data-h].on{background:linear-gradient(180deg,#fff6c8,#ffd25a 48%,#d99a1f)!important;border-color:#fff1b0!important;color:#3b1065!important;box-shadow:0 5px 0 #8a5a14,0 10px 16px #0008!important;text-shadow:none}
+
+html #app #home [data-h=mage][data-h]{background:url(crystal.png) center 8px/44px no-repeat,linear-gradient(170deg,#7a4ac8,#290d57)!important}
+html #app #home [data-h=mage][data-h].on{background:url(crystal.png) center 8px/44px no-repeat,linear-gradient(#fff6c8,#ffd25a 55%,#d99a1f)!important}
+html #app #home [data-h=knight][data-h]{background:url(shield.png) center 8px/44px no-repeat,linear-gradient(170deg,#7a4ac8,#290d57)!important}
+html #app #home [data-h=knight][data-h].on{background:url(shield.png) center 8px/44px no-repeat,linear-gradient(#fff6c8,#ffd25a 55%,#d99a1f)!important}
+html #app #home [data-h=barbarian][data-h]{background:url(axe.png) center 8px/44px no-repeat,linear-gradient(170deg,#7a4ac8,#290d57)!important}
+html #app #home [data-h=barbarian][data-h].on{background:url(axe.png) center 8px/44px no-repeat,linear-gradient(#fff6c8,#ffd25a 55%,#d99a1f)!important}
+html #app #home [data-h=rogue][data-h]{background:url(dagger.png) center 8px/44px no-repeat,linear-gradient(170deg,#7a4ac8,#290d57)!important}
+html #app #home [data-h=rogue][data-h].on{background:url(dagger.png) center 8px/44px no-repeat,linear-gradient(#fff6c8,#ffd25a 55%,#d99a1f)!important}
+html #app .level-pill.level-pill,html #app .level-pill.level-pill strong{color:#fff3c4!important}

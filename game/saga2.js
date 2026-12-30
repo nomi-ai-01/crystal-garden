@@ -33,18 +33,24 @@ o.onclick=e=>{if(e.target.closest('[data-fill]')){if(window.cgS.coins<100){e.tar
 document.addEventListener('click',e=>{regen();if(D.n<1&&e.target.closest('#home [data-l],#saga .go,#restart')){e.stopPropagation();noLife()}},true);
 /* rescue stages: every third stage */
 const goal=add('div',root,'','goal');let pets=[],rescue=false;
-const KINDS=['cat','frog','fox','blob_bird','deer','husky'],models={};
-const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.38),f={frog:.5,blob_bird:.55,fox:.75}[k]||1;m.children[0]?.scale.multiplyScalar(f);m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.roughness=.16;o.material.metalness=.2;if(o.material.emissive&&o.material.map){o.material.emissive.set('#fff');o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.22}}});return m});
+const KINDS=['cat','fox','deer'],models={};
+const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.38),_=m.clips=r.animations;m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.roughness=.16;o.material.metalness=.2;if(o.material.emissive&&o.material.map){o.material.emissive.set('#fff');o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.22}}});return m});
 const P=JSON.parse(localStorage.getItem('cg-pets')||'{}');
+/* animated copy of a rigged pet: its own bones and its own random moves */
+const herd=new Set();
+const living=src=>{const m=src.clone();m.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.bind(new o.skeleton.constructor(o.skeleton.bones.map(b=>m.getObjectByName(b.name)),o.skeleton.boneInverses),o.bindMatrix)}});
+if(src.clips?.length)herd.add({m,mix:new window.cg3.Mixer(m),clips:src.clips,wait:0,a:null,age:0});return m};
+let then=performance.now();const tick=now=>{requestAnimationFrame(tick);const d=Math.min((now-then)/1000,.05);then=now;
+for(const h of herd){h.age+=d;if(!h.m.parent){if(h.age>5)herd.delete(h);continue}h.wait-=d;if(h.wait<=0){const c=h.clips[Math.random()*h.clips.length|0],a=h.mix.clipAction(c);a.reset().play();if(h.a&&h.a!==a)h.a.crossFadeTo(a,.2,false);h.a=a;h.wait=c.duration}h.mix.update(d)}};requestAnimationFrame(tick);
 window.cgSaved=[];const clearSaved=()=>{window.cgSaved.forEach(m=>g.scene.remove(m));window.cgSaved=[]};
 const fly=m=>{const i=window.cgSaved.push(m)-1,s=m.position.clone(),tx=2.62,ty=-2.2+(i%6)*.85,t0=performance.now();
 const step=t=>{if(!window.cgSaved.includes(m))return;const k=Math.max(0,Math.min(1,(t-t0)/900));m.position.set(s.x+(tx-s.x)*k,s.y+(ty-s.y)*k*k+Math.sin(k*3.14)*1.2,1);m.rotation.y=k*12.566;m.scale.setScalar(.9+Math.sin(k*3.14)*.8);
 if(k<1)requestAnimationFrame(step);else{m.position.y=ty+Math.abs(Math.sin(t/350+i))*.07;m.rotation.y=Math.sin(t/800+i)*.4;requestAnimationFrame(step)}};requestAnimationFrame(step)};
 const setup=()=>{clearSaved();pets=[];rescue=g.level%3===0&&g.level%10!==0;
 const c=[...g.grid.cells.values()].filter(x=>x.r>1).sort(()=>Math.random()-.5).slice(0,rescue?5:3),off=(g.level*5)%KINDS.length;
-c.forEach((cell,i)=>{const kind=KINDS[(off+i)%KINDS.length],p={cell,kind,free:false,m:null};pets.push(p);model(kind).then(src=>{if(!pets.includes(p)||p.free)return;p.m=src.clone();p.m.scale.multiplyScalar(.75);p.m.position.set(0,-.15,.25);cell.mesh.add(p.m)}).catch(()=>{})});track()};
+c.forEach((cell,i)=>{const kind=KINDS[(off+i)%KINDS.length],p={cell,kind,free:false,m:null};pets.push(p);model(kind).then(src=>{if(!pets.includes(p)||p.free)return;p.m=living(src);p.m.scale.multiplyScalar(.75);p.m.position.set(0,-.15,.25);cell.mesh.add(p.m)}).catch(()=>{})});track()};
 const track=()=>{const live=new Set(g.grid.cells.values());for(const p of pets){if(p.free||live.has(p.cell))continue;p.free=true;P[p.kind]=(P[p.kind]||0)+1;localStorage.setItem('cg-pets',JSON.stringify(P));
-g.juice.text('Saved!','big');model(p.kind).then(src=>{const m=src.clone();m.position.set(p.cell.x,p.cell.y,1);g.scene.add(m);fly(m)})}
+g.juice.text('Saved!','big');model(p.kind).then(src=>{const m=living(src);m.position.set(p.cell.x,p.cell.y,1);g.scene.add(m);fly(m)})}
 const t=pets.length?`${rescue?'Rescue':'Friends'} ${pets.filter(p=>p.free).length}/${pets.length}`:'';if(goal.textContent!==t)goal.textContent=t};
 setInterval(track,120);
 const saved=()=>rescue&&pets.length&&pets.every(p=>p.free);

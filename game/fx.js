@@ -13,6 +13,7 @@ const COL=['#ff4670','#4d9bff','#ffc53d','#3df08a','#c46bff','#ffffff','#ff7ae0'
 wrap(g,'burst',(old,b,...a)=>{burst(b.x,b.y,COL[b.colorIndex],7,150,1);if(rings.length<40)rings.push({x:b.x,y:b.y,c:COL[b.colorIndex],l:1});old(b,...a)});
 wrap(g,'end',(old,t,l)=>{if(l==='NEXT LEVEL')for(let i=0;i<8;i++)setTimeout(()=>burst(Math.random()*5-2.5,Math.random()*5,COL[i%5],26,230,1),i*220);old(t,l)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-s=zap]')){const y=Math.min(...[...g.grid.cells.values()].map(k=>k.y));bolts.push({y,l:1})}},true);
+window.cgFx={burst,ring:(x,y,c)=>rings.length<40&&rings.push({x,y,c,l:1})};
 const feet=[[-1.3,-4.82],[1.35,-4.82],[2.55,-4.92]];let last=performance.now();
 const frame=t=>{requestAnimationFrame(frame);const d=Math.min((t-last)/1000,.05);last=t;
 const r3=Math.min(devicePixelRatio,1.5),W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*r3)||c.height!==Math.round(H*r3)){c.width=Math.round(W*r3);c.height=Math.round(H*r3)}x.setTransform(r3,0,0,r3,0,0);x.clearRect(0,0,W,H);
@@ -25,3 +26,5 @@ for(let i=P.length;i--;){const p=P[i];p.l-=d*1.8;if(p.l<=0){P.splice(i,1);contin
 if(p.star)for(let k=0;k<8;k++){const q=k*.785,w=k%2?r*.35:r*1.4;x.lineTo(p.u+Math.cos(q)*w,p.v+Math.sin(q)*w)}else x.arc(p.u,p.v,r,0,7);x.fill()}
 for(let i=bolts.length;i--;){const b=bolts[i];b.l-=d*2;if(b.l<=0){bolts.splice(i,1);continue}const v=at(0,b.y)[1];x.globalAlpha=b.l;x.strokeStyle='#bfe9ff';x.lineWidth=5;x.shadowColor='#4ac8ff';x.shadowBlur=18;x.beginPath();x.moveTo(0,v);for(let u=20;u<=W+20;u+=20)x.lineTo(u,v+(Math.random()-.5)*26);x.stroke();x.shadowBlur=0}};
 requestAnimationFrame(frame);
+import('./pro.js');
+import('./menu.js');

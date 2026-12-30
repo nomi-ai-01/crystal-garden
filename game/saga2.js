@@ -34,11 +34,11 @@ document.addEventListener('click',e=>{regen();if(D.n<1&&e.target.closest('#home 
 /* rescue stages: every third stage */
 const goal=add('div',root,'','goal');let pets=[],rescue=false;
 const KINDS=['cat','frog','fox','blob_bird','deer','husky'],models={};
-const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.5),f={frog:.5,blob_bird:.55,fox:.75}[k]||1;m.children[0]?.scale.multiplyScalar(f);m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.roughness=.16;o.material.metalness=.2;if(o.material.emissive&&o.material.map){o.material.emissive.set('#fff');o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.22}}});return m});
+const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.38),f={frog:.5,blob_bird:.55,fox:.75}[k]||1;m.children[0]?.scale.multiplyScalar(f);m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.roughness=.16;o.material.metalness=.2;if(o.material.emissive&&o.material.map){o.material.emissive.set('#fff');o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.22}}});return m});
 const P=JSON.parse(localStorage.getItem('cg-pets')||'{}');
 window.cgSaved=[];const clearSaved=()=>{window.cgSaved.forEach(m=>g.scene.remove(m));window.cgSaved=[]};
 const fly=m=>{const i=window.cgSaved.push(m)-1,s=m.position.clone(),tx=2.62,ty=-2.2+(i%6)*.85,t0=performance.now();
-const step=t=>{if(!window.cgSaved.includes(m))return;const k=Math.max(0,Math.min(1,(t-t0)/900));m.position.set(s.x+(tx-s.x)*k,s.y+(ty-s.y)*k*k+Math.sin(k*3.14)*1.2,1);m.rotation.y=k*12.566;m.scale.setScalar(.95+Math.sin(k*3.14)*.8);
+const step=t=>{if(!window.cgSaved.includes(m))return;const k=Math.max(0,Math.min(1,(t-t0)/900));m.position.set(s.x+(tx-s.x)*k,s.y+(ty-s.y)*k*k+Math.sin(k*3.14)*1.2,1);m.rotation.y=k*12.566;m.scale.setScalar(.9+Math.sin(k*3.14)*.8);
 if(k<1)requestAnimationFrame(step);else{m.position.y=ty+Math.abs(Math.sin(t/350+i))*.07;m.rotation.y=Math.sin(t/800+i)*.4;requestAnimationFrame(step)}};requestAnimationFrame(step)};
 const setup=()=>{clearSaved();pets=[];rescue=g.level%3===0&&g.level%10!==0;
 const c=[...g.grid.cells.values()].filter(x=>x.r>1).sort(()=>Math.random()-.5).slice(0,rescue?5:3),off=(g.level*5)%KINDS.length;

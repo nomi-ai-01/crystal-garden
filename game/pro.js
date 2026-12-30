@@ -28,7 +28,7 @@ if(n>=5){const word=n>=14?'MAGICAL!':n>=9?'AMAZING!':'SWEET!';text(word,'50%','4
 if(drops>=3)tone(180,.35,.1,'triangle');
 if(level===g.level){magic=Math.min(need(),magic+n);if(magic>=need())ready=true;bar.style.width=magic/need()*100+'%'}});
 wrap(g,'newLevel',(old,...a)=>{old(...a);magic=0;ready=false;bar.style.width='0';text('LEVEL '+g.level,'50%','42%',true)});
-wrap(g,'end',(old,t,l)=>{if(l==='NEXT LEVEL'){const bonus=Math.max(0,Math.min(g.shots,30));[523,659,784,1047].forEach((f,i)=>tone(f,.25,i*.13,'triangle'));
+wrap(g,'end',(old,t,l)=>{if(l==='NEXT LEVEL'){let bonus=Math.max(0,Math.min(g.shots,30));[523,659,784,1047].forEach((f,i)=>tone(f,.25,i*.13,'triangle'));
 if(bonus){bonus*=1+(U.coin||0);window.cgS.coins+=bonus;window.cgSave();text(`Bonus +${bonus} coins`,'50%','36%',true)}}old(t,l)});
 setInterval(()=>{danger.classList.toggle('on',g.running&&!g.over&&g.shots>0&&g.shots<=5);
 if(ready&&g.running&&!g.over&&!g.shooter.projectile){ready=false;magic=0;bar.style.width='0';g.shooter.load(5);text('MAGIC BALL!','50%','60%',true);tone(880,.4)}},250);

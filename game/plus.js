@@ -46,7 +46,7 @@ setup();world();
 /* tall board: rows above scroll down as the bottom is cleared */
 const ot=window.cgOt,G=g.grid,place=top=>{ot.boardTop=top;for(const c of G.cells.values()){c.setPosition(c.x,G.yFor(c.r));c.mesh.visible=c.y<6.6}};
 const target=()=>{let r=0;for(const c of G.cells.values())r=Math.max(r,c.r);return Math.max(5.2,.8+r*ot.spacing*.866)};
-const more=()=>{g.shots=Math.max(g.shots,60);g.hud()};
+const more=()=>{g.shots=Math.max(g.shots,90);g.hud()};
 wrap(g,'newLevel',(old,...a)=>{old(...a);place(target());more()});place(target());more();
 let prev=performance.now();const scroll=t=>{requestAnimationFrame(scroll);const d=Math.min((t-prev)/1000,.1);prev=t;if(g.shooter.projectile)return;const to=target(),now=ot.boardTop;if(Math.abs(to-now)>.005)place(now+(to-now)*Math.min(1,d*5));else for(const c of G.cells.values())c.mesh.visible=c.y<6.6};requestAnimationFrame(scroll);
 

@@ -18,12 +18,10 @@ const feet=[[-1.3,-4.82],[1.35,-4.82]];let last=performance.now();
 const frame=t=>{requestAnimationFrame(frame);const d=Math.min((t-last)/1000,.05);last=t;
 const r3=Math.min(devicePixelRatio,1.5),W=c.clientWidth,H=c.clientHeight;if(c.width!==Math.round(W*r3)||c.height!==Math.round(H*r3)){c.width=Math.round(W*r3);c.height=Math.round(H*r3)}x.setTransform(r3,0,0,r3,0,0);x.clearRect(0,0,W,H);
 if(!$('home').hidden)return;x.globalCompositeOperation='source-over';x.globalAlpha=.3;x.fillStyle='#000';for(const f of feet){const[u,v]=at(...f);x.beginPath();x.ellipse(u,v,W*.07,W*.018,0,0,7);x.fill()}
-for(const m of window.cgSaved||[]){const[u,v]=at(m.position.x,m.position.y+.12),r=W*.056;x.globalAlpha=1;
-const gl=x.createRadialGradient(u-r*.35,v-r*.35,0,u,v,r);gl.addColorStop(0,'#ffffff55');gl.addColorStop(.7,'#9fe8ff22');gl.addColorStop(1,'#bff1ff99');
-x.fillStyle=gl;x.strokeStyle='#e8fbff';x.lineWidth=2.5;x.beginPath();x.arc(u,v,r,0,7);x.fill();x.stroke();
-x.fillStyle='#bff1ff66';x.fillRect(u-r*.32,v-r*1.3,r*.64,r*.34);x.fillStyle='#b9793a';x.fillRect(u-r*.4,v-r*1.55,r*.8,r*.28);
-x.strokeStyle='#ffd87a';x.lineWidth=4;x.beginPath();x.moveTo(u-r*.38,v-r*.98);x.lineTo(u+r*.38,v-r*.98);x.stroke();
-x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(u,v,r*.75,3.4,4.3);x.stroke()}
+for(const m of window.cgSaved||[]){const[u,v]=at(m.position.x,m.position.y+.1),r=W*.048,q=performance.now()/500;x.globalAlpha=1;
+const gl=x.createRadialGradient(u,v,r*.3,u,v,r*1.35);gl.addColorStop(0,'#fff3a022');gl.addColorStop(.7,'#ffd23f88');gl.addColorStop(1,'#ffd23f00');
+x.fillStyle=gl;x.beginPath();x.arc(u,v,r*1.35,0,7);x.fill();x.strokeStyle='#ffd23f';x.lineWidth=3;x.beginPath();x.arc(u,v,r,0,7);x.stroke();
+x.fillStyle='#fffbe0';x.beginPath();x.arc(u+Math.cos(q)*r,v+Math.sin(q)*r,3,0,7);x.fill()}
 x.globalCompositeOperation='lighter';
 for(let i=rings.length;i--;){const o=rings[i];o.l-=d*3;if(o.l<=0){rings.splice(i,1);continue}const[u,v]=at(o.x,o.y);x.globalAlpha=o.l;x.strokeStyle=o.c;x.lineWidth=5*o.l;x.beginPath();x.arc(u,v,W*(.03+.07*(1-o.l)),0,7);x.stroke()}
 const m=g.shooter.projectile?.bubble.mesh;if(m){const[u,v]=at(m.position.x,m.position.y);P.push({u,v,du:(Math.random()-.5)*50,dv:(Math.random()-.5)*50,l:.8,color:'#fff3b0',star:1})}

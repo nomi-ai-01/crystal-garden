@@ -13,7 +13,7 @@ if(drop){g.score+=100;g.ui.setScore(g.score,g.best);const c=chests[b.x<0?0:1]||c
 /* ice and locks */
 const special=new Map;let shots=0,combo=0;
 const shell=(cell,color,opacity)=>{const src=cell.mesh.children[0]?.isMesh?cell.mesh.children[0]:cell.mesh.children[0]?.children[0];if(!src?.material)return;
-const m=src.clone(false);m.material=src.material.clone();m.material.color.set(color);m.material.emissive?.set(color);m.material.transparent=true;m.material.opacity=opacity;m.material.depthWrite=false;m.scale.setScalar(1.18);m.position.z=.06;cell.mesh.add(m);return m};
+const m=src.clone(false);m.material=src.material.clone();m.material.map=m.material.emissiveMap=null;m.material.color.set(color);m.material.emissive?.set(color);m.material.transparent=true;m.material.opacity=opacity;m.material.depthWrite=false;m.scale.setScalar(1.18);m.position.z=.06;cell.mesh.add(m);return m};
 const setup=()=>{special.clear();combo=shots=0;const cells=[...g.grid.cells.values()].filter(c=>c.colorIndex<5&&c.r>1&&!c.mesh.children.some(o=>o.type==='Group')).sort(()=>Math.random()-.5);
 if(g.level>=2)cells.splice(0,Math.min(3+(g.level>>3),8)).forEach(c=>special.set(c,{type:'ice',m:shell(c,'#bff1ff',.4)}));
 if(g.level>=4){cells.splice(0,4).forEach(c=>special.set(c,{type:'lock',m:shell(c,'#8b8f9c',.7)}));const k=cells[0];if(k){special.set(k,{type:'key'});model('key',.34).then(m=>{m.position.set(0,-.14,.3);k.mesh.add(m)})}}};

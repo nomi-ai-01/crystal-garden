@@ -26,10 +26,10 @@ const i=n;tone(380+i*45,.1,i*.045);setTimeout(()=>text(drop?'+100':'+50',...scre
 wrap(g,'onImpact',(old,b)=>{n=drops=0;const level=g.level;old(b);if(!n)return;
 if(n>=5){const word=n>=14?'MAGICAL!':n>=9?'AMAZING!':'SWEET!';text(word,'50%','48%',true);shake(n>=9?9:5)}
 if(drops>=3)tone(180,.35,.1,'triangle');
-if(level===g.level){magic=Math.min(20,magic+n);if(magic>=20)ready=true;bar.style.width=magic*5+'%'}});
+if(level===g.level){magic=Math.min(need(),magic+n);if(magic>=need())ready=true;bar.style.width=magic/need()*100+'%'}});
 wrap(g,'newLevel',(old,...a)=>{old(...a);magic=0;ready=false;bar.style.width='0';text('LEVEL '+g.level,'50%','42%',true)});
 wrap(g,'end',(old,t,l)=>{if(l==='NEXT LEVEL'){const bonus=Math.max(0,Math.min(g.shots,30));[523,659,784,1047].forEach((f,i)=>tone(f,.25,i*.13,'triangle'));
-if(bonus){window.cgS.coins+=bonus;window.cgSave();text(`Bonus +${bonus} coins`,'50%','36%',true)}}old(t,l)});
+if(bonus){bonus*=1+(U.coin||0);window.cgS.coins+=bonus;window.cgSave();text(`Bonus +${bonus} coins`,'50%','36%',true)}}old(t,l)});
 setInterval(()=>{danger.classList.toggle('on',g.running&&!g.over&&g.shots>0&&g.shots<=5);
 if(ready&&g.running&&!g.over&&!g.shooter.projectile){ready=false;magic=0;bar.style.width='0';g.shooter.load(5);text('MAGIC BALL!','50%','60%',true);tone(880,.4)}},250);
 
@@ -40,11 +40,21 @@ let src;b.mesh.traverse(o=>{if(!src&&o.isMesh)src=o});if(!src)return;
 for(let i=0;i<5;i++){const m=src.clone(false);m.position.set(b.x,b.y,.6);const a=Math.random()*6.28,s=1.5+Math.random()*2.5;
 m.scale.copy(src.getWorldScale(m.scale.clone())).multiply({x:.16,y:.38,z:.16});g.scene.add(m);
 flying.push({m,vx:Math.cos(a)*s,vy:Math.sin(a)*s+1,spin:6+Math.random()*8,life:.8,size:m.scale.clone()})}});
-const rain=()=>{['cat','fox','frog','husky','deer','cat','fox','frog'].forEach((k,i)=>window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{
-const m=window.cg3.fit(r.scene.clone(),.55);m.position.set(-2.4+i*.68,6+Math.random()*2,1.4);g.scene.add(m);
-flying.push({m,vx:0,vy:-1,spin:4,life:2.6,size:m.scale.clone(),pet:true})}).catch(()=>{}))};
-wrap(g,'end',(old,t,l)=>{if(l==='NEXT LEVEL')rain();old(t,l)});
 let before=performance.now();const fly=now=>{requestAnimationFrame(fly);const d=Math.min((now-before)/1000,.05);before=now;
 for(let i=flying.length;i--;){const f=flying[i];f.life-=d;if(f.life<=0){g.scene.remove(f.m);flying.splice(i,1);continue}
 f.vy-=(f.pet?3:9)*d;f.m.position.x+=f.vx*d;f.m.position.y+=f.vy*d;f.m.rotation.y+=f.spin*d;if(!f.pet){f.m.rotation.z+=f.spin*d;f.m.scale.copy(f.size).multiplyScalar(Math.min(1,f.life*2))}}};
 requestAnimationFrame(fly);
+
+/* upgrades shop */
+const U=JSON.parse(localStorage.getItem('cg-up')||'{}'),COST=[150,400],app=document.getElementById('app'),home=document.getElementById('home');
+function need(){return 20-4*(U.magic||0)}
+const ITEMS={magic:['Magic meter','fills faster'],coin:['Win bonus','more coins']};
+const shop=()=>{const o=document.createElement('div');o.id='nolife';const lv=k=>U[k]||0;
+o.innerHTML=`<div class="box"><h2>Upgrades</h2><p>Coins: ${window.cgS.coins}</p>${Object.entries(ITEMS).map(([k,[n,d]])=>`<p>${n} ${'★'.repeat(lv(k))}${'☆'.repeat(2-lv(k))}<br><small>${d}</small></p><button data-u="${k}" ${lv(k)>1||window.cgS.coins<COST[lv(k)]?'disabled':''}>${lv(k)>1?'MAX':COST[lv(k)]+' coins'}</button>`).join('')}<button data-x>Back</button></div>`;
+o.onclick=e=>{const k=e.target.closest('[data-u]')?.dataset.u;if(k){window.cgS.coins-=COST[lv(k)];window.cgSave();U[k]=lv(k)+1;localStorage.setItem('cg-up',JSON.stringify(U));o.remove();shop()}else if(e.target.closest('[data-x]'))o.remove()};app.append(o)};
+const tile=()=>{const n=home.querySelector('nav');if(n&&!n.querySelector('[data-up]')){const b=document.createElement('button');b.dataset.up=1;b.innerHTML='<img src="./game/gem.png" alt="">Upgrade';b.onclick=e=>{e.stopPropagation();shop()};n.append(b)}};
+new MutationObserver(tile).observe(home,{childList:true,subtree:true});tile();
+/* power buttons as potion bottles */
+css.textContent+=`
+html #app #powers button,html #app #smart,html #app #spells button{position:relative;overflow:visible;margin-top:9px;border-radius:50%!important;border:2px solid #dff8ff!important;background:radial-gradient(circle at 32% 26%,#fff 0 7%,#fff0 16%),linear-gradient(#bfefff33 0 38%,#c44bff 40%,#4a128f)!important;box-shadow:inset 0 0 10px #bff1ff,0 4px 8px #0009!important}
+html #app #powers button::after,html #app #smart::after,html #app #spells button::after{content:"";position:absolute;left:34%;width:32%;top:-11px;height:11px;border-radius:4px 4px 0 0;background:linear-gradient(#c98a48 0 55%,#ffd87a 55%)}`;

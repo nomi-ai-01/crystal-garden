@@ -38,11 +38,11 @@ const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{cons
 const P=JSON.parse(localStorage.getItem('cg-pets')||'{}');
 window.cgSaved=[];const clearSaved=()=>{window.cgSaved.forEach(m=>g.scene.remove(m));window.cgSaved=[]};
 const fly=m=>{const i=window.cgSaved.push(m)-1,s=m.position.clone(),tx=2.62,ty=-2.2+(i%6)*.85,t0=performance.now();
-const step=t=>{if(!window.cgSaved.includes(m))return;const k=Math.max(0,Math.min(1,(t-t0)/900));m.position.set(s.x+(tx-s.x)*k,s.y+(ty-s.y)*k*k+Math.sin(k*3.14)*1.2,1);m.rotation.y=k*12.566;m.scale.setScalar(1.55+Math.sin(k*3.14)*.8);
+const step=t=>{if(!window.cgSaved.includes(m))return;const k=Math.max(0,Math.min(1,(t-t0)/900));m.position.set(s.x+(tx-s.x)*k,s.y+(ty-s.y)*k*k+Math.sin(k*3.14)*1.2,1);m.rotation.y=k*12.566;m.scale.setScalar(.95+Math.sin(k*3.14)*.8);
 if(k<1)requestAnimationFrame(step);else{m.position.y=ty+Math.abs(Math.sin(t/350+i))*.07;m.rotation.y=Math.sin(t/800+i)*.4;requestAnimationFrame(step)}};requestAnimationFrame(step)};
 const setup=()=>{clearSaved();pets=[];rescue=g.level%3===0&&g.level%10!==0;
 const c=[...g.grid.cells.values()].filter(x=>x.r>1).sort(()=>Math.random()-.5).slice(0,rescue?5:3),off=(g.level*5)%KINDS.length;
-c.forEach((cell,i)=>{const kind=KINDS[(off+i)%KINDS.length],p={cell,kind,free:false,m:null};pets.push(p);model(kind).then(src=>{if(!pets.includes(p)||p.free)return;p.m=src.clone();p.m.position.set(0,-.2,.25);cell.mesh.add(p.m)}).catch(()=>{})});track()};
+c.forEach((cell,i)=>{const kind=KINDS[(off+i)%KINDS.length],p={cell,kind,free:false,m:null};pets.push(p);model(kind).then(src=>{if(!pets.includes(p)||p.free)return;p.m=src.clone();p.m.scale.multiplyScalar(.75);p.m.position.set(0,-.15,.25);cell.mesh.add(p.m)}).catch(()=>{})});track()};
 const track=()=>{const live=new Set(g.grid.cells.values());for(const p of pets){if(p.free||live.has(p.cell))continue;p.free=true;P[p.kind]=(P[p.kind]||0)+1;localStorage.setItem('cg-pets',JSON.stringify(P));
 g.juice.text('Saved!','big');model(p.kind).then(src=>{const m=src.clone();m.position.set(p.cell.x,p.cell.y,1);g.scene.add(m);fly(m)})}
 const t=pets.length?`${rescue?'Rescue':'Friends'} ${pets.filter(p=>p.free).length}/${pets.length}`:'';if(goal.textContent!==t)goal.textContent=t};
@@ -64,7 +64,6 @@ if(k==='glass'){g.shots+=5;g.hud()}else{if(!hit.length)return;hit.forEach(c=>g.b
 D[k]--;save();draw();g.juice.flash('#c98bff');track();
 if(!g.grid.cells.size||saved())win();else{h.keepValid(g.grid);g.next()}};
 setInterval(()=>spells.hidden=!$('home').hidden,300);
-model('cat').then(src=>{const m=src.clone();m.scale.setScalar(2.4);m.position.set(2.55,-4.9,.4);m.rotation.y=-.6;g.scene.add(m);setInterval(()=>m.rotation.y=-.6+Math.sin(performance.now()/900)*.3,60)});
 /* collection page */
 const friends=()=>{const claimed=P.claimed||0,total=KINDS.reduce((a,k)=>a+(P[k]||0),0),o=add('div',app,`<div class="box"><h2>Friends</h2>${KINDS.map(k=>`<p>${k.replace('blob_','')}: ${P[k]||0}</p>`).join('')}<button data-c ${total>claimed?'':'disabled'}>Claim ${(total-claimed)*10} coins</button><button data-x>Back</button></div>`,'nolife');
 o.onclick=e=>{if(e.target.closest('[data-c]')){window.cgS.coins+=(total-claimed)*10;window.cgSave();P.claimed=total;localStorage.setItem('cg-pets',JSON.stringify(P));o.remove();friends()}else if(e.target.closest('[data-x]'))o.remove()}};

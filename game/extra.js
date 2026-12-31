@@ -10,7 +10,7 @@ btn.onclick=()=>{S.music=S.music?0:.4;save();sync()};addEventListener('pointerdo
 document.addEventListener('visibilitychange',()=>document.hidden?music.pause():sync());
 addEventListener('click',e=>e.target.closest('button')&&play('click'));
 g.beep=()=>{};
-const arena=()=>{const sky=[['#ff9ecb','#6a3bb5','#1b0d45'],['#7fe6e0','#1c6ea8','#061b3d'],['#ffc073','#b8456a','#2b0c38'],['#9fb4ff','#3b3fb0','#0b0830']][Math.floor((g.level-1)/10)%4];$('app').style.setProperty('background',`linear-gradient(${sky[2]},${sky[1]} 45%,${sky[0]} 75%,${sky[1]})`,'important');g.back.domElement.style.filter='none';g.dirty=true};
+const arena=()=>{const sky=[['#ff9ecb','#6a3bb5','#1b0d45'],['#7fe6e0','#1c6ea8','#061b3d'],['#ffc073','#b8456a','#2b0c38'],['#9fb4ff','#3b3fb0','#0b0830']][Math.floor((g.level-1)/10)%4];$('app').style.setProperty('background',`linear-gradient(${sky[2]},${sky[1]} 45%,${sky[0]} 75%,${sky[1]})`,'important');g.back.domElement.style.filter='none';window.cgSky?.(Math.floor((g.level-1)/10)%4);g.dirty=true};
 const wrap=(o,k,f)=>{const old=o[k].bind(o);o[k]=(...a)=>f(old,...a)};
 wrap(g,'newLevel',old=>{old();for(const k of[5,6])g.power[k]+=S.inv[k]||0;g.smarts+=S.inv.s||0;g.shots+=S.inv.m||0;S.inv={};save();g.powers();g.hud();arena()});
 wrap(g.shooter,'shoot',(old,...a)=>{const r=old(...a);if(r){play('shoot');buzz(10)}return r});

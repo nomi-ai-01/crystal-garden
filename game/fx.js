@@ -31,3 +31,5 @@ for(let i=bolts.length;i--;){const b=bolts[i];b.l-=d*2;if(b.l<=0){bolts.splice(i
 requestAnimationFrame(frame);
 import('./pro.js');
 import('./menu.js');
+import('./candy.js');
+import('./cannon.js');

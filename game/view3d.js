@@ -8,7 +8,7 @@ const cache={};const load=k=>cache[k]||=window.cg3.load(k.startsWith('pet_')?`./
 const relax=m=>{m.updateMatrixWorld(true);const arms=[];m.traverse(o=>{if(o.isBone&&/^upper_?arm[._]?[lr]$/i.test(o.name))arms.push(o)});for(const o of arms){const c=o.children[0];if(!c)continue;const V=o.position.constructor,Q=o.quaternion.constructor,d=c.getWorldPosition(new V()).sub(o.getWorldPosition(new V())).normalize(),q=new Q().setFromUnitVectors(d,new V(Math.sign(d.x)*.4,-.92,0).normalize()),p=o.parent.getWorldQuaternion(new Q()),w=o.getWorldQuaternion(new Q());o.quaternion.copy(p.invert().multiply(q.multiply(w)));m.updateMatrixWorld(true)}};
 const hero=()=>$('home').querySelector('[data-h].on')?.textContent.match(/mage|knight|barbarian|rogue/i)?.[0].toLowerCase()||'mage';
 let shown,want;const show=async k=>{want=k;try{const m=await load(k);if(want!==k)return;if(shown)scene.remove(shown);shown=m;scene.add(m)}catch(e){console.warn(e)}};
-const PETS=['cat','fox','deer'];let pet=0;
+const PETS=['cat','fox','deer','bunny','penguin','monster'];let pet=0;
 R.domElement.onclick=e=>{e.stopPropagation();if($('nolife')?.querySelector('[data-c]')){pet=(pet+1)%PETS.length;show('pet_'+PETS[pet])}};
 let last=0;const loop=t=>{requestAnimationFrame(loop);if(t-last<33)return;last=t;
 const friends=$('nolife')?.querySelector('[data-c]')?.parentNode,card=$('saga')&&!$('saga').hidden?$('saga').querySelector('.card'):null,home=$('home').hidden||($('saga')&&!$('saga').hidden)?null:$('home').querySelector('h1');

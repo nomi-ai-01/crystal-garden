@@ -13,9 +13,7 @@ document.head.append(css);
 const el=(id,html='')=>{const d=document.createElement('div');d.id=id;d.innerHTML=html;root.append(d);return d};
 const bar=el('magic','<i></i>').firstChild,danger=el('danger');
 
-let ac;addEventListener('pointerdown',()=>{ac||=new (window.AudioContext||window.webkitAudioContext)();ac.resume()});
-const tone=(f,dur=.12,wait=0,type='sine')=>{if(!ac||!S().sfx)return;const t=ac.currentTime+wait,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+dur);v.gain.setValueAtTime(.12*S().sfx,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+dur)};
-
+const tone=()=>{}; /* sounds come from the recorded mp3 files */
 const text=(msg,x,y,big)=>{const d=document.createElement('div');d.className='pop-txt'+(big?' big':'');d.textContent=msg;d.style.left=x;d.style.top=y;root.append(d);setTimeout(()=>d.remove(),1300)};
 const screen=(a,b)=>{const v=g.camera.position.clone().set(a,b,0).project(g.camera);return[(v.x+1)*50+'%',(1-v.y)*50+'%']};
 const shake=p=>{root.animate([{translate:'0 0'},{translate:`${p}px ${-p}px`},{translate:`${-p}px ${p/2}px`},{translate:'0 0'}],{duration:260});S().vib&&navigator.vibrate?.(p*5)};
@@ -58,3 +56,12 @@ new MutationObserver(tile).observe(home,{childList:true,subtree:true});tile();
 css.textContent+=`
 html #app #powers button,html #app #smart,html #app #spells button{position:relative;overflow:visible;margin-top:9px;border-radius:50%!important;border:2px solid #dff8ff!important;background:radial-gradient(circle at 32% 26%,#fff 0 7%,#fff0 16%),linear-gradient(#bfefff33 0 38%,#c44bff 40%,#4a128f)!important;box-shadow:inset 0 0 10px #bff1ff,0 4px 8px #0009!important}
 html #app #powers button::after,html #app #smart::after,html #app #spells button::after{content:"";position:absolute;left:34%;width:32%;top:-11px;height:11px;border-radius:4px 4px 0 0;background:linear-gradient(#c98a48 0 55%,#ffd87a 55%)}`;
+
+/* 3D icons on the power buttons (Microsoft Fluent Emoji, MIT) and the candy level map */
+const pick={'#powers button[data-p="5"]':'bomb','#powers button[data-p="6"]':'rainbow','#smart':'target','#spells button[data-s="zap"]':'zap','#spells button[data-s="spark"]':'spark','#spells button[data-s="glass"]':'glass'};
+for(const[q,n]of Object.entries(pick))css.textContent+=`html #app ${q}{font-size:0!important}html #app ${q}::before{content:""!important;display:block!important;position:static!important;width:38px;height:38px;margin:auto;background:url(./game/pw_${n}.png) center/contain no-repeat!important}`;
+css.textContent+=`html #app #powers button b,html #app #powers button span,html #app #spells button b{font-size:13px}html #app #spells button img{display:none!important}
+html #app #home.maponly{background:url(./game/map_bg.jpg) center top/100% auto repeat-y!important;background-attachment:local!important}
+html #app #home.maponly nav,html #app #home.maponly>canvas{display:none!important}html #app #home.maponly #mapback{align-self:flex-end}`;
+css.textContent+=`html body #saga#saga#saga:not([hidden]){background:linear-gradient(#0002,#0002),url(./game/map_bg.jpg) center top/100% auto repeat-y!important;background-attachment:local!important}`;
+css.textContent+=`body:has(#saga:not([hidden])) #icons3d{display:none!important}`;

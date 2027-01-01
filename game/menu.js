@@ -28,3 +28,5 @@ wrap(g,'end',(old,t,l)=>{old(t,l);act(l==='RETRY'?pick(['Sad','Dizzy']):pick(['D
 const lamp=()=>{const b=g.scene.getObjectByName('staff');return b&&b.localToWorld(b.position.clone().set(-.015,.22,.03))};
 setInterval(()=>{const p=home.hidden&&g.running&&window.cgFx&&lamp();if(p)window.cgFx.burst(p.x,p.y,'#ffe58a',1,20,1)},600);
 let hero;setInterval(()=>{if(!g.hero||g.hero===hero)return;hero=g.hero;wrap(hero,'cast',(old,...a)=>{old(...a);quiet=0;setTimeout(()=>{const p=lamp(),f=window.cgFx;if(!p||!f)return;f.burst(p.x,p.y,'#8ff6ff',5,110,1);f.ring(p.x,p.y,'#ffe58a')},260)})},500);
+/* one hero on the menu: hide the older small preview circle under it */
+const solo=document.createElement('style');solo.textContent='#home>#view3d{display:none!important}';document.head.append(solo);

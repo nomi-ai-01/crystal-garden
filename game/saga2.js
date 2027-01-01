@@ -33,8 +33,8 @@ o.onclick=e=>{if(e.target.closest('[data-fill]')){if(window.cgS.coins<100){e.tar
 document.addEventListener('click',e=>{regen();if(D.n<1&&e.target.closest('#home [data-l],#saga .go,#restart')){e.stopPropagation();noLife()}},true);
 /* rescue stages: every third stage */
 const goal=add('div',root,'','goal');let pets=[],rescue=false;
-const KINDS=['cat','fox','deer'],models={};
-const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.38),_=m.clips=r.animations;m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.roughness=.16;o.material.metalness=.2;if(o.material.emissive&&o.material.map){o.material.emissive.set('#fff');o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.22}}});return m});
+const KINDS=['cat','fox','deer','bunny','penguin','monster'],models={};
+const model=k=>models[k]||=window.cg3.load(`./game/pet_${k}.glbz`).then(r=>{const m=window.cg3.fit(r.scene,.46),_=m.clips=r.animations;m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.roughness=.16;o.material.metalness=.2;if(o.material.emissive&&o.material.map){o.material.emissive.set('#fff');o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.22}}});return m});
 const P=JSON.parse(localStorage.getItem('cg-pets')||'{}');
 /* animated copy of a rigged pet: its own bones and its own random moves */
 const herd=new Set();
